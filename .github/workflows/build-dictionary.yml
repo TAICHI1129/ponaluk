@@ -1,0 +1,61 @@
+name: Build dictionary
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dict.txt"
+      - ".github/workflows/build-dictionary.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Generate dictionary HTML
+        shell: python
+        run: |
+          from html import escape
+          from pathlib import Path
+
+          entries = []
+          for number, raw in enumerate(Path("dict.txt").read_text(encoding="utf-8").splitlines(), 1):
+              line = raw.strip()
+              if not line:
+                  continue
+              parts = line.split(maxsplit=1)
+              if len(parts) != 2:
+                  raise SystemExit(f"Invalid dict.txt line {number}: expected 'word English translation'")
+              entries.append((parts[0], parts[1]))
+
+          entries.sort(key=lambda item: item[0])
+          rows = "\\n".join(
+              f"<tr><td lang=\"ko\">{escape(word)}</td><td>{escape(meaning)}</td></tr>"
+              for word, meaning in entries
+          )
+          html = f"""<!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Ponaluk Dictionary</title>
+          <style>
+          :root{{--ink:#172b3a;--muted:#5e6e79;--line:#dce2e2;--paper:#fbfcfa}}
+          *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}}
+          header,main{{width:min(760px,calc(100% - 40px));margin:auto}}header{{padding:42px 0 24px;border-bottom:1px solid var(--line)}}
+          a{{color:#365a70}}h1{{font-size:clamp(2.2rem,7vw,3.5rem);margin:.4rem 0}}p{{color:var(--muted)}}
+          table{{width:100%;border-collapse:collapse;margin:28px 0}}th,td{{text-align:left;padding:12px;border-bottom:1px solid var(--line)}}th{{background:#eef1ef}}
+          td:first-child{{font-size:1.2rem;font-weight:650}}footer{{border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}}
+          </style></head><body><header><a href="../">← Ponaluk</a><h1>Dictionary</h1><p>Ponaluk–English vocabulary</p></header>
+          <main><table><thead><tr><th>Ponaluk</th><th>English</th></tr></thead><tbody>{rows}</tbody></table>
+          <footer>{len(entries)} entries · <a href="../grammar/">Grammar</a></footer></main></body></html>"""
+          Path("dictionary").mkdir(exist_ok=True)
+          Path("dictionary/index.html").write_text(html, encoding="utf-8")
+      - name: Commit generated dictionary
+        run: |
+          if ! git diff --quiet -- dictionary/index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dictionary/index.html
+            git commit -m "Build dictionary page from dict.txt"
+            git push
+          fi
