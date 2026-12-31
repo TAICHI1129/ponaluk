@@ -38,13 +38,26 @@ jobs:
               entries.append((parts[0], parts[1]))
 
           entries.sort(key=lambda item: item[0])
-          rows = "\n".join(
-              f"<tr><td lang=\"ko\">{escape(word)}</td><td>{escape(meaning)}</td></tr>"
+          rows = "\\n".join(
+              f'<tr><td lang="ko">{escape(word)}</td><td>{escape(meaning)}</td></tr>'
               for word, meaning in entries
           )
           html = f"""<!doctype html>
-          <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-          <title>Ponaluk Dictionary</title>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <link rel="icon" type="image/png" href="../favicon.png">
+          <title>dictionary | Ponaluk — International Auxiliary Language</title>
+          <meta name="description" content="Browse the Ponaluk–English dictionary, the vocabulary reference for Ponaluk, an international auxiliary language.">
+          <meta property="og:type" content="website">
+          <meta property="og:site_name" content="Ponaluk — International Auxiliary Language">
+          <meta property="og:title" content="dictionary | Ponaluk — International Auxiliary Language">
+          <meta property="og:description" content="Browse the Ponaluk–English dictionary, the vocabulary reference for Ponaluk, an international auxiliary language.">
+          <meta property="og:url" content="https://taichi1129.github.io/ponaluk/dictionary/">
+          <meta property="og:image" content="https://taichi1129.github.io/ponaluk/favicon.png">
+          <meta name="twitter:card" content="summary">
+          <link rel="canonical" href="https://taichi1129.github.io/ponaluk/dictionary/">
           <style>
           :root{{--ink:#172b3a;--muted:#5e6e79;--line:#dce2e2;--paper:#fbfcfa}}
           *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}}
@@ -52,11 +65,39 @@ jobs:
           a{{color:#365a70}}h1{{font-size:clamp(2.2rem,7vw,3.5rem);margin:.4rem 0}}p{{color:var(--muted)}}
           table{{width:100%;border-collapse:collapse;margin:28px 0}}th,td{{text-align:left;padding:12px;border-bottom:1px solid var(--line)}}th{{background:#eef1ef}}
           td:first-child{{font-size:1.2rem;font-weight:650}}footer{{border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}}
-          </style></head><body><header><a href="../">← Ponaluk</a><h1>Dictionary</h1><p>Ponaluk–English vocabulary</p></header>
+          </style>
+          </head>
+          <body>
+          <header><a href="../">← Ponaluk</a><h1>Dictionary</h1><p>Ponaluk–English vocabulary</p></header>
           <main><table><thead><tr><th>Ponaluk</th><th>English</th></tr></thead><tbody>{rows}</tbody></table>
-          <footer>{len(entries)} entries · <a href="../grammar/">Grammar</a></footer></main></body></html>"""
+          <footer>{len(entries)} entries · <a href="../grammar/">Grammar</a></footer></main>
+          </body>
+          </html>
+          """
           Path("dictionary").mkdir(exist_ok=True)
           Path("dictionary/index.html").write_text(html, encoding="utf-8")
+          PY
+      - name: Verify required page metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("dictionary/index.html").read_text(encoding="utf-8")
+          required = [
+              '<link rel="icon" type="image/png" href="../favicon.png">',
+              '<title>dictionary | Ponaluk — International Auxiliary Language</title>',
+              '<meta name="description"',
+              '<meta property="og:site_name"',
+              '<meta property="og:title"',
+              '<meta property="og:description"',
+              '<meta property="og:url" content="https://taichi1129.github.io/ponaluk/dictionary/">',
+              '<meta property="og:image" content="https://taichi1129.github.io/ponaluk/favicon.png">',
+              '<meta name="twitter:card"',
+              '<link rel="canonical" href="https://taichi1129.github.io/ponaluk/dictionary/">',
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing required dictionary metadata: " + ", ".join(missing))
+          print("All required dictionary metadata is present.")
           PY
       - name: Commit generated dictionary
         run: |
