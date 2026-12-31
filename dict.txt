@@ -2,3 +2,6 @@
 본 good thing
 본아 good
 기답 book
+미 first-person pronoun
+투 second-person pronoun
+일 third-person pronoun
