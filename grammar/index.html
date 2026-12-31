@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The grammar of Ponaluk, an international auxiliary language.">
+<title>Ponaluk Grammar</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--muted:#5e6e79;--accent:#a58a52;--paper:#fbfcfa;--line:#dce2e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{width:min(900px,calc(100% - 40px));margin:auto}header{padding:48px 0 26px;border-bottom:1px solid var(--line)}
+header a{color:var(--muted);text-decoration:none}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;margin:.5rem 0}header p{color:var(--muted);margin:.25rem 0}
+main{padding:30px 0 80px}nav{padding:18px 22px;background:#f0f3f1;border-radius:12px;margin-bottom:34px}nav strong{display:block;margin-bottom:8px}nav ul{margin:0;padding-left:20px;columns:2}a{color:#365a70}h2{font-size:1.65rem;margin:2.4rem 0 .7rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}h3{font-size:1.12rem;margin:1.5rem 0 .4rem}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:.95rem}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef1ef}
+code,.form{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.form{font-size:1.05em}footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){nav ul{columns:1}table{font-size:.88rem}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header><a href="../">← Ponaluk</a><h1>Grammar of Ponaluk</h1><p>The standard grammatical reference</p></header>
+<main>
+<nav><strong>Contents</strong><ul>
+<li><a href="#sound">Sound system</a></li><li><a href="#writing">Writing system</a></li><li><a href="#words">Word formation</a></li><li><a href="#nouns">Nouns and cases</a></li><li><a href="#verbs">Verbs and predicates</a></li><li><a href="#comparison">Comparison and negation</a></li><li><a href="#syntax">Sentence structure</a></li><li><a href="#questions">Questions</a></li>
+</ul></nav>
+<section id="sound"><h2>1. Sound System</h2>
+<p>Ponaluk uses Hangul. Its syllable structure is <span class="form">(C)V(C)</span>: a syllable has one vowel, with at most one consonant before it and one consonant after it. Consonant clusters are not permitted.</p>
+<h3>Consonants</h3>
+<table><thead><tr><th>Class</th><th>Letters</th><th>IPA</th></tr></thead><tbody>
+<tr><td>Plain stops</td><td>ㄱ ㄷ ㅂ</td><td>/k/ /t/ /p/</td></tr>
+<tr><td>Tense stops</td><td>ㄲ ㄸ ㅃ</td><td>/k͈/ /t͈/ /p͈/</td></tr>
+<tr><td>Aspirated stops</td><td>ㅋ ㅌ ㅍ</td><td>/kʰ/ /tʰ/ /pʰ/</td></tr>
+<tr><td>Affricates</td><td>ㅈ ㅉ ㅊ</td><td>/tɕ/ /tɕ͈/ /tɕʰ/</td></tr>
+<tr><td>Fricatives</td><td>ㅅ ㅆ ㅎ</td><td>/s/ /s͈/ /h/</td></tr>
+<tr><td>Nasals</td><td>ㄴ ㅁ ㅇ</td><td>/n/ /m/ /ŋ/</td></tr>
+<tr><td>Liquid</td><td>ㄹ</td><td>/ɾ/ ~ /l/</td></tr>
+</tbody></table>
+<p>ㅇ is silent at the beginning of a syllable and represents /ŋ/ at the end. ㄹ is realized as a tap or lateral according to its position. Plain stops are represented as /k t p/ in the phonemic inventory; ㅂ represents /p/, not /b/.</p>
+<h3>Vowels</h3>
+<table><thead><tr><th>Type</th><th>Hangul</th><th>IPA</th></tr></thead><tbody>
+<tr><td>Monophthongs</td><td>ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅔ</td><td>/a ʌ o u ɯ i e/</td></tr>
+<tr><td>Diphthongs</td><td>ㅑ ㅕ ㅛ ㅠ ㅘ ㅝ ㅞ ㅟ ㅖ ㅢ</td><td>/ja jʌ jo ju wa wʌ we wi je ɯi/</td></tr>
+</tbody></table>
+<p>The distinctions traditionally written ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅞ and ㅚ/ㅞ are merged and use ㅔ, ㅖ and ㅞ as applicable.</p>
+<h3>Permitted syllable endings</h3><p>Only ㄱ /k̚/, ㄴ /n/, ㄷ /t̚/, ㄹ /l/, ㅁ /m/, ㅂ /p̚/ and ㅇ /ŋ/ may occur as syllable-final consonants.</p>
+</section>
+<section id="writing"><h2>2. Writing System</h2>
+<ul><li>Words are written in Hangul syllable blocks.</li><li>Spaces separate words.</li><li>Affixes are attached directly to their stems.</li><li>Compounds are normally written as one word.</li><li>There is no uppercase/lowercase distinction.</li><li>Arabic numerals are used.</li><li>Standard punctuation includes the period, comma, question mark and exclamation mark.</li><li>Quotation marks are written as <span class="form">" "</span>.</li><li>Proper names are transcribed in Hangul.</li></ul>
+</section>
+<section id="words"><h2>3. Word Formation</h2>
+<p>The unmarked lexical base is a noun. Other word classes are formed with suffixes:</p>
+<table><thead><tr><th>Suffix</th><th>Function</th></tr></thead><tbody><tr><td>-아</td><td>Forms an adjective</td></tr><tr><td>-으</td><td>Forms a verb</td></tr><tr><td>-우</td><td>Forms an adverb</td></tr></tbody></table>
+<p>Derivation uses prefixes rather than derivational suffixes. Prefixes are preferably based on Sino-East-Asian vocabulary shared across languages of East Asia; where no suitable shared form exists, Modern Chinese is the source.</p>
+</section>
+<section id="nouns"><h2>4. Nouns, Number and Cases</h2>
+<p>Grammatical gender is not used. Singular nouns have no number suffix. Number is marked as follows:</p>
+<table><thead><tr><th>Suffix</th><th>Meaning</th></tr></thead><tbody><tr><td>-들</td><td>Plural</td></tr><tr><td>-무</td><td>Collective</td></tr><tr><td>-시</td><td>Dual</td></tr></tbody></table>
+<p>Articles are optional. Demonstratives and adjectives precede the nouns they modify. Possession is expressed with a genitive construction.</p>
+<h3>Case suffixes</h3>
+<table><thead><tr><th>Suffix</th><th>Function</th></tr></thead><tbody><tr><td>-이</td><td>Subject / nominative</td></tr><tr><td>-은</td><td>Topic</td></tr><tr><td>-오</td><td>Object / accusative</td></tr><tr><td>-에</td><td>Location or direction</td></tr><tr><td>-유</td><td>Source, “from”</td></tr><tr><td>-요</td><td>Vocative</td></tr></tbody></table>
+</section>
+<section id="verbs"><h2>5. Verbs and Predicates</h2>
+<p>Verbs do not agree with the person or number of their subject. The basic verb form is used as the infinitive. Verb suffixes express tense, aspect, mood and voice.</p>
+<h3>Tense</h3><table><thead><tr><th>Suffix</th><th>Meaning</th></tr></thead><tbody><tr><td>-다</td><td>Past</td></tr><tr><td>-나</td><td>Present</td></tr><tr><td>-라</td><td>Future</td></tr></tbody></table>
+<h3>Aspect</h3><table><thead><tr><th>Suffix</th><th>Meaning</th></tr></thead><tbody><tr><td>-게</td><td>Progressive</td></tr><tr><td>-고</td><td>Perfect</td></tr><tr><td>-누</td><td>Habitual</td></tr><tr><td>-메</td><td>Inceptive</td></tr><tr><td>-소</td><td>Continuative</td></tr></tbody></table>
+<h3>Mood and voice</h3><table><thead><tr><th>Suffix</th><th>Meaning</th></tr></thead><tbody><tr><td>-자</td><td>Possibility</td></tr><tr><td>-제</td><td>Obligation</td></tr><tr><td>-로</td><td>Volition</td></tr><tr><td>-키</td><td>Causative</td></tr><tr><td>-피</td><td>Passive</td></tr><tr><td>-미</td><td>Desiderative</td></tr><tr><td>-노</td><td>Inferential</td></tr></tbody></table>
+</section>
+<section id="comparison"><h2>6. Negation and Comparison</h2>
+<table><thead><tr><th>Suffix</th><th>Function</th></tr></thead><tbody><tr><td>-불</td><td>Negation</td></tr><tr><td>-더</td><td>Comparative</td></tr><tr><td>-최</td><td>Superlative</td></tr><tr><td>-등</td><td>Equative comparison</td></tr></tbody></table>
+</section>
+<section id="syntax"><h2>7. Sentence Structure</h2>
+<p>The default word order is subject–object–verb (SOV). Case marking allows other word orders when needed. The topic marker -은 marks the topic, while -이 marks the subject and -오 marks the direct object.</p>
+<ul><li>Adjectives precede nouns.</li><li>Adverbs precede the expressions they modify.</li><li>Relative clauses precede the nouns they modify.</li><li>Subjects and objects may be omitted when clear from context.</li><li>Verbs do not carry person or number agreement.</li></ul>
+</section>
+<section id="questions"><h2>8. Questions</h2>
+<p>The sentence-final marker <span class="form">-마</span> marks a question. It is placed at the end of the sentence and is followed by a question mark in writing. This marker is also used in questions containing interrogative words.</p>
+<footer><a href="../">Ponaluk home</a> · <a href="../dictionary/">Dictionary</a></footer>
+</section>
+</main></body></html>
