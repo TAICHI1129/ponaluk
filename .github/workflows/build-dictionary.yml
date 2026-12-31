@@ -8,12 +8,18 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+
+concurrency:
+  group: build-dictionary-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Sync with latest main
+        run: git pull --rebase origin main
       - name: Generate dictionary HTML
         shell: bash
         run: |
