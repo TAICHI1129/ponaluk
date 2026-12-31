@@ -28,18 +28,63 @@ code,.form{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.form{font
 <header><a href="../">← Ponaluk</a><h1>Grammar of Ponaluk</h1><p>The standard grammatical reference</p></header>
 <main>
 <nav><strong>Contents</strong><ul>
-<li><a href="#sound">Sound system</a></li><li><a href="#writing">Writing system</a></li><li><a href="#words">Word formation</a></li><li><a href="#nouns">Nouns, pronouns and cases</a></li><li><a href="#verbs">Verbs and predicates</a></li><li><a href="#comparison">Comparison and negation</a></li><li><a href="#syntax">Sentence structure</a></li><li><a href="#questions">Questions</a></li>
+<li><a href="#phonology">Phonology</a></li><li><a href="#writing">Writing system</a></li><li><a href="#words">Word formation</a></li><li><a href="#nouns">Nouns, pronouns and cases</a></li><li><a href="#verbs">Verbs and predicates</a></li><li><a href="#comparison">Comparison and negation</a></li><li><a href="#syntax">Sentence structure</a></li><li><a href="#questions">Questions</a></li>
 </ul></nav>
-<section id="sound"><h2>1. Sound System</h2>
-<p>Ponaluk uses Hangul. Its syllable structure is <span class="form">(C)V(C)</span>: a syllable has one vowel, with at most one consonant before it and one consonant after it. Consonant clusters are not permitted.</p>
-<h3>Consonants</h3>
-<table><thead><tr><th>Class</th><th>Letters</th><th>IPA</th></tr></thead><tbody>
-<tr><td>Plain stops</td><td>ㄱ ㄷ ㅂ</td><td>/k/ /t/ /p/</td></tr><tr><td>Tense stops</td><td>ㄲ ㄸ ㅃ</td><td>/k͈/ /t͈/ /p͈/</td></tr><tr><td>Aspirated stops</td><td>ㅋ ㅌ ㅍ</td><td>/kʰ/ /tʰ/ /pʰ/</td></tr><tr><td>Affricates</td><td>ㅈ ㅉ ㅊ</td><td>/tɕ/ /tɕ͈/ /tɕʰ/</td></tr><tr><td>Fricatives</td><td>ㅅ ㅆ ㅎ</td><td>/s/ /s͈/ /h/</td></tr><tr><td>Nasals</td><td>ㄴ ㅁ ㅇ</td><td>/n/ /m/ /ŋ/</td></tr><tr><td>Liquid</td><td>ㄹ</td><td>/ɾ/ ~ /l/</td></tr>
+<section id="phonology"><h2>1. Phonology</h2>
+<p>This section describes Ponaluk's sound system as a whole, including its phonemes, phonetic realizations, syllable structure, phonotactics, and prosody. The description is organized by sounds; Hangul symbols are given as their standard orthographic representations.</p>
+<h3>1.1. Consonant phonemes</h3>
+<table><thead><tr><th>Manner</th><th>Bilabial</th><th>Alveolar</th><th>Alveolo-palatal</th><th>Velar</th><th>Glottal</th></tr></thead><tbody>
+<tr><td>Plain stops</td><td>/p/ ㅂ</td><td>/t/ ㄷ</td><td></td><td>/k/ ㄱ</td><td></td></tr>
+<tr><td>Tense stops</td><td>/p͈/ ㅃ</td><td>/t͈/ ㄸ</td><td></td><td>/k͈/ ㄲ</td><td></td></tr>
+<tr><td>Aspirated stops</td><td>/pʰ/ ㅍ</td><td>/tʰ/ ㅌ</td><td></td><td>/kʰ/ ㅋ</td><td></td></tr>
+<tr><td>Plain affricate</td><td></td><td></td><td>/tɕ/ ㅈ</td><td></td><td></td></tr>
+<tr><td>Tense affricate</td><td></td><td></td><td>/tɕ͈/ ㅉ</td><td></td><td></td></tr>
+<tr><td>Aspirated affricate</td><td></td><td></td><td>/tɕʰ/ ㅊ</td><td></td><td></td></tr>
+<tr><td>Fricatives</td><td></td><td>/s/ ㅅ; /s͈/ ㅆ</td><td></td><td></td><td>/h/ ㅎ</td></tr>
+<tr><td>Nasals</td><td>/m/ ㅁ</td><td>/n/ ㄴ</td><td></td><td>/ŋ/ ㅇ (coda only)</td><td></td></tr>
+<tr><td>Liquid</td><td></td><td>/ɾ/ ㄹ</td><td></td><td></td><td></td></tr>
 </tbody></table>
-<p>ㅇ is silent at the beginning of a syllable and represents /ŋ/ at the end. ㄹ is realized as a tap or lateral according to its position. Plain stops are represented as /k t p/ in the phonemic inventory; ㅂ represents /p/, not /b/.</p>
-<h3>Vowels</h3><table><thead><tr><th>Type</th><th>Hangul</th><th>IPA</th></tr></thead><tbody><tr><td>Monophthongs</td><td>ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅔ</td><td>/a ʌ o u ɯ i e/</td></tr><tr><td>Diphthongs</td><td>ㅑ ㅕ ㅛ ㅠ ㅘ ㅝ ㅞ ㅟ ㅖ ㅢ</td><td>/ja jʌ jo ju wa wʌ we wi je ɯi/</td></tr></tbody></table>
-<p>The distinctions traditionally written ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅞ and ㅚ/ㅞ are merged and use ㅔ, ㅖ and ㅞ as applicable.</p>
-<h3>Permitted syllable endings</h3><p>Only ㄱ /k̚/, ㄴ /n/, ㄷ /t̚/, ㄹ /l/, ㅁ /m/, ㅂ /p̚/ and ㅇ /ŋ/ may occur as syllable-final consonants. In ordinary non-compound words, a final consonant may occur only in the last syllable. Proper names and compound words are exceptions: they may contain syllables with final consonants even when another syllable follows.</p>
+<p>The phoneme /ŋ/ occurs only in syllable-final position and is written ㅇ. Initial ㅇ is a silent onset carrier, not a consonant phoneme. /ɾ/ is realized as a tap [ɾ] between vowels and as [l] in coda position.</p>
+<h3>1.2. Vowel phonemes</h3>
+<table><thead><tr><th>Height</th><th>Front</th><th>Central</th><th>Back</th></tr></thead><tbody>
+<tr><td>Close</td><td>/i/ ㅣ</td><td>/ɯ/ ㅡ</td><td>/u/ ㅜ</td></tr>
+<tr><td>Close-mid</td><td>/e/ ㅔ</td><td></td><td>/o/ ㅗ</td></tr>
+<tr><td>Open-mid</td><td></td><td>/ʌ/ ㅓ</td><td></td></tr>
+<tr><td>Open</td><td></td><td>/a/ ㅏ</td><td></td></tr>
+</tbody></table>
+<p>The seven monophthongs are /i, e, ɯ, ʌ, a, u, o/. The following diphthongs each form one syllable nucleus:</p>
+<table><thead><tr><th>IPA</th><th>Hangul</th></tr></thead><tbody>
+<tr><td>/ja/</td><td>ㅑ</td></tr><tr><td>/jʌ/</td><td>ㅕ</td></tr><tr><td>/jo/</td><td>ㅛ</td></tr><tr><td>/ju/</td><td>ㅠ</td></tr><tr><td>/wa/</td><td>ㅘ</td></tr><tr><td>/wʌ/</td><td>ㅝ</td></tr><tr><td>/we/</td><td>ㅞ</td></tr><tr><td>/wi/</td><td>ㅟ</td></tr><tr><td>/je/</td><td>ㅖ</td></tr><tr><td>/ɯi/</td><td>ㅢ</td></tr>
+</tbody></table>
+<p>The written distinctions ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅞ, and ㅚ/ㅞ are merged in the standard language. They do not represent separate phonemes; the standard spellings are ㅔ, ㅖ, and ㅞ as applicable.</p>
+<h3>1.3. Phonetic realization</h3>
+<ul>
+<li>Plain stops /p, t, k/ are voiceless and unaspirated in careful speech. Between voiced sounds they may be voiced [b, d, ɡ] in fluent pronunciation; this does not create a phonemic contrast.</li>
+<li>Tense stops and the tense affricate /p͈, t͈, k͈, tɕ͈/ are produced with increased articulatory tension and little or no aspiration.</li>
+<li>Aspirated stops and the aspirated affricate /pʰ, tʰ, kʰ, tɕʰ/ are released with a strong puff of air.</li>
+<li>/s/ and /s͈/ are alveolar fricatives and may be more palatal before /i/ and /j/-initial diphthongs.</li>
+<li>/h/ is normally [h]; its realization may be influenced by adjacent sounds.</li>
+<li>/ɾ/ is a brief tap [ɾ] between vowels and a lateral [l] at the end of a syllable.</li>
+<li>Diphthongs have a perceptible glide but count as one vowel nucleus, not two syllables.</li>
+</ul>
+<h3>1.4. Syllable structure</h3>
+<p>The canonical syllable structure is <span class="form">(C)V(C)</span>. A syllable has one vowel nucleus, optionally preceded by one consonant and optionally followed by one consonant. Onset and coda clusters are not permitted. A diphthong occupies one nucleus. Initial ㅇ is written when a syllable has no consonantal onset and is not pronounced.</p>
+<h3>1.5. Coda restrictions and neutralization</h3>
+<p>The permitted coda phonemes are /k, n, t, l, m, p, ŋ/. In ordinary non-compound words, a coda may occur only in the final syllable. Proper names and compounds may also have codas in non-final syllables.</p>
+<table><thead><tr><th>Written coda consonants</th><th>Pronunciation</th></tr></thead><tbody>
+<tr><td>ㄱ, ㄲ, ㅋ</td><td>[k̚]</td></tr>
+<tr><td>ㄷ, ㅅ, ㅆ, ㅈ, ㅊ, ㅌ, ㅎ</td><td>[t̚]</td></tr>
+<tr><td>ㅂ, ㅍ</td><td>[p̚]</td></tr>
+<tr><td>ㄴ</td><td>[n]</td></tr>
+<tr><td>ㄹ</td><td>[l]</td></tr>
+<tr><td>ㅁ</td><td>[m]</td></tr>
+<tr><td>ㅇ</td><td>[ŋ]</td></tr>
+</tbody></table>
+<p>Stop codas are unreleased. The distinctions among the written consonants in each of the first three rows are neutralized in pronunciation. Their spelling is retained where required to preserve the written form of a morpheme or word.</p>
+<h3>1.6. Phonological words and boundaries</h3>
+<p>Affixes are attached directly to their stems and are pronounced as part of the same phonological word. Compounds and proper names follow the special permission for non-final codas. Across word boundaries, speakers may maintain a clear boundary; the standard prescribes no obligatory cross-word sound change.</p>
+<h3>1.7. Stress and rhythm</h3>
+<p>Stress is not phonemic and does not distinguish words or grammatical forms. Syllables are normally pronounced with broadly even prominence. Speakers may give additional prominence to focused information in a phrase, but this is phrase-level emphasis rather than lexical stress.</p>
 </section>
 <section id="writing"><h2>2. Writing System</h2>
 <ul><li>Words are written in Hangul syllable blocks.</li><li>Spaces separate words.</li><li>Affixes are attached directly to their stems.</li><li>Compounds are normally written as one word.</li><li>There is no uppercase/lowercase distinction.</li><li>Arabic numerals are used.</li><li>Standard punctuation includes the period, comma, question mark and exclamation mark.</li><li>Quotation marks are written as <span class="form">" "</span>.</li><li>Proper names are transcribed in Hangul.</li></ul>
