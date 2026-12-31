@@ -1,6 +1,5 @@
 룩 language
 본 good thing
-본아 good
 기답 book
 미 first-person pronoun
 투 second-person pronoun
@@ -8,3 +7,7 @@
 뉴 new thing
 산나 year
 뉴- new (prefix)
+감 coming
+본아감안 Welcome
+얌 day
+본아얌안 Hello 
