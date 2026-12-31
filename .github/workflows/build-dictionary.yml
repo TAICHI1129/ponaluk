@@ -38,7 +38,7 @@ jobs:
               entries.append((parts[0], parts[1]))
 
           entries.sort(key=lambda item: item[0])
-          rows = "\\n".join(
+          rows = "\n".join(
               f'<tr><td lang="ko">{escape(word)}</td><td>{escape(meaning)}</td></tr>'
               for word, meaning in entries
           )
