@@ -3,31 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ponaluk is an international auxiliary language.">
-  <title>Ponaluk</title>
+  <meta name="description" content="Ponaluk (본아롴) is an international auxiliary language designed for clear communication across language communities.">
+  <title>Ponaluk — 본아롴</title>
   <style>
-    :root{color-scheme:light;--ink:#172b3a;--muted:#61717d;--accent:#a58a52;--paper:#f7f8f6;--line:#dce2e2}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{width:min(760px,calc(100% - 40px));margin:12vh auto}header{border-bottom:1px solid var(--line);padding-bottom:28px}
-    h1{font-size:clamp(3rem,10vw,5.5rem);line-height:1;margin:0;letter-spacing:.02em}header p{color:var(--muted);font-size:1.1rem}
-    nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:34px}
-    a{display:block;padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:white}
-    a:hover{border-color:var(--accent)}a strong{display:block;font-size:1.1rem}a span{color:var(--muted);font-size:.9rem}
-    footer{margin-top:42px;color:var(--muted);font-size:.85rem}
+    :root{color-scheme:light;--ink:#172b3a;--muted:#61717d;--accent:#a58a52;--paper:#f7f8f6;--line:#dce2e2;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(900px,calc(100% - 40px));margin:0 auto;padding:72px 0 36px}
+    header{padding:34px 0 38px;border-bottom:1px solid var(--line)}
+    h1{font-size:clamp(3.2rem,10vw,6rem);line-height:1;margin:0;letter-spacing:.015em}
+    .name{margin:13px 0 0;color:var(--accent);font-size:1.35rem;font-weight:650;letter-spacing:.08em}
+    .tagline{margin:20px 0 0;font-size:1.25rem;color:var(--muted)}
+    .intro{max-width:680px;margin:12px 0 0}
+    section{padding:34px 0;border-bottom:1px solid var(--line)}
+    h2{margin:0 0 12px;font-size:1.55rem;line-height:1.3}
+    p{margin:8px 0}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+    .feature{padding:18px 19px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+    .feature h3{font-size:1.02rem;margin:0 0 6px}
+    .feature p{margin:0;color:var(--muted);font-size:.94rem}
+    nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+    nav a{display:block;padding:21px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--white);transition:border-color .15s,transform .15s}
+    nav a:hover{border-color:var(--accent);transform:translateY(-2px)}
+    nav strong{display:block;font-size:1.12rem}
+    nav span{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
+    footer{padding-top:28px;color:var(--muted);font-size:.86rem}
+    @media(max-width:600px){main{padding-top:42px}header{padding-top:22px}}
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>Ponaluk</h1>
-      <p>“Good Language”</p>
-      <p>An international auxiliary language designed for clear and accessible communication.</p>
+      <p class="name" lang="ko">본아롴</p>
+      <p class="tagline">Good Language</p>
+      <p class="intro">Ponaluk is an international auxiliary language created to support communication between people with different linguistic backgrounds. Its design combines a regular grammatical structure with vocabulary drawn from widely used languages.</p>
     </header>
-    <nav aria-label="Documentation">
-      <a href="grammar/"><strong>Grammar</strong><span>Read the English grammar reference.</span></a>
-      <a href="dictionary/"><strong>Dictionary</strong><span>Browse the Ponaluk vocabulary.</span></a>
-    </nav>
-    <footer>Ponaluk</footer>
+
+    <section>
+      <h2>About Ponaluk</h2>
+      <p>Ponaluk aims to provide a shared means of communication without requiring speakers to adopt the cultural identity of any one language community. It is designed as a learnable, consistent language for international use.</p>
+      <p>The language uses Hangul as its writing system and follows an agglutinative grammatical approach. Grammatical information is expressed through clearly identifiable prefixes and suffixes attached to roots.</p>
+    </section>
+
+    <section>
+      <h2>Language Features</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>Hangul Writing System</h3>
+          <p>Words are written in Hangul syllable blocks, with spaces separating words.</p>
+        </article>
+        <article class="feature">
+          <h3>Regular Morphology</h3>
+          <p>Prefixes and suffixes express grammatical and word-forming functions in a consistent structure.</p>
+        </article>
+        <article class="feature">
+          <h3>Flexible Word Order</h3>
+          <p>Case markers identify grammatical roles. Subject–object–verb is the default sentence order.</p>
+        </article>
+        <article class="feature">
+          <h3>International Vocabulary</h3>
+          <p>The vocabulary draws on English, Romance languages, and Arabic.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Explore the Language</h2>
+      <p>Use the reference materials below to learn how Ponaluk is written, how its grammar works, and what its words mean.</p>
+      <nav aria-label="Language resources">
+        <a href="grammar/"><strong>Grammar</strong><span>Read the complete English grammar reference.</span></a>
+        <a href="dictionary/"><strong>Dictionary</strong><span>Browse the vocabulary and English translations.</span></a>
+      </nav>
+    </section>
+
+    <footer> Ponaluk · 본아롴 </footer>
   </main>
 </body>
 </html>
