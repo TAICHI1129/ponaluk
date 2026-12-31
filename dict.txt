@@ -5,3 +5,6 @@
 미 first-person pronoun
 투 second-person pronoun
 일 third-person pronoun
+뉴 new thing
+산나 year
+뉴- new (prefix)
