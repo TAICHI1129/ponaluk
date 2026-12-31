@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ponaluk is an international auxiliary language.">
+  <title>Ponaluk</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b3a;--muted:#61717d;--accent:#a58a52;--paper:#f7f8f6;--line:#dce2e2}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(760px,calc(100% - 40px));margin:12vh auto}header{border-bottom:1px solid var(--line);padding-bottom:28px}
+    h1{font-size:clamp(3rem,10vw,5.5rem);line-height:1;margin:0;letter-spacing:.02em}header p{color:var(--muted);font-size:1.1rem}
+    nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:34px}
+    a{display:block;padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:white}
+    a:hover{border-color:var(--accent)}a strong{display:block;font-size:1.1rem}a span{color:var(--muted);font-size:.9rem}
+    footer{margin-top:42px;color:var(--muted);font-size:.85rem}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>본아롴</h1>
+      <p>Ponaluk · “Good Language”</p>
+      <p>An international auxiliary language designed for clear and accessible communication.</p>
+    </header>
+    <nav aria-label="Documentation">
+      <a href="grammar/"><strong>Grammar</strong><span>Read the English grammar reference.</span></a>
+      <a href="dictionary/"><strong>Dictionary</strong><span>Browse the Ponaluk vocabulary.</span></a>
+    </nav>
+    <footer>Ponaluk</footer>
+  </main>
+</body>
+</html>
