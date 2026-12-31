@@ -15,8 +15,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Generate dictionary HTML
-        shell: python
+        shell: bash
         run: |
+          python - <<'PY'
           from html import escape
           from pathlib import Path
 
@@ -31,7 +32,7 @@ jobs:
               entries.append((parts[0], parts[1]))
 
           entries.sort(key=lambda item: item[0])
-          rows = "\\n".join(
+          rows = "\n".join(
               f"<tr><td lang=\"ko\">{escape(word)}</td><td>{escape(meaning)}</td></tr>"
               for word, meaning in entries
           )
@@ -50,6 +51,7 @@ jobs:
           <footer>{len(entries)} entries · <a href="../grammar/">Grammar</a></footer></main></body></html>"""
           Path("dictionary").mkdir(exist_ok=True)
           Path("dictionary/index.html").write_text(html, encoding="utf-8")
+          PY
       - name: Commit generated dictionary
         run: |
           if ! git diff --quiet -- dictionary/index.html; then
