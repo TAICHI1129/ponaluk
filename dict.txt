@@ -49,3 +49,15 @@
 에누 Conjunction: although; concession
 이누 Conjunction: or; alternative or choice
 가누 Conditional conjunction: if; introduces a conditional clause
+바랃 nation / country
+다라 state / country
+델라 earth
+간바랃 internationality
+벨순 person
+바살 human
+마긴 machine
+다딜 change / modification
+간룩아다딜 translation
+젠 forward-movement prefix
+밧 walk / step
+젠밧 progress
