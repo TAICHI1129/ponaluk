@@ -59,6 +59,32 @@ jobs:
 
           print(f"Suffix-ending check complete: {warnings} warning(s).")
           PY
+      - name: Verify Emotional Orientation markers
+        shell: bash
+        run: |
+          python - <<'PY'
+          # Emotional Orientation markers are independent words, not affixes.
+          orientation_markers = {
+              "뎌믐": "Emotional-orientation marker: retrospective (past-directed)",
+              "뎌넝": "Emotional-orientation marker: present-oriented",
+              "뎌뭇": "Emotional-orientation marker: prospective (future-directed)",
+              "뎌륵": "Emotional-orientation marker: neutral (clears inherited orientation)",
+              "겅": "Emotional-orientation scope opener",
+              "멋": "Emotional-orientation scope closer",
+          }
+          entries = {}
+          for number, raw in enumerate(Path("dict.txt").read_text(encoding="utf-8").splitlines(), 1):
+              line = raw.rstrip().removesuffix("^").strip()
+              if not line:
+                  continue
+              parts = line.split(maxsplit=1)
+              if len(parts) == 2:
+                  entries[parts[0]] = parts[1]
+          missing = [word for word, meaning in orientation_markers.items() if entries.get(word) != meaning]
+          if missing:
+              raise SystemExit("Missing or incorrect Emotional Orientation dictionary entries: " + ", ".join(missing))
+          print("Emotional Orientation marker inventory verified.")
+          PY
       - name: Generate dictionary HTML
         shell: bash
         run: |
