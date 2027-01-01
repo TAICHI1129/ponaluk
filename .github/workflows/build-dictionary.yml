@@ -20,6 +20,40 @@ jobs:
         uses: actions/checkout@v4
       - name: Sync with latest main
         run: git pull --rebase origin main
+      - name: Warn about words ending in existing suffixes
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          # Keep this list synchronized with the suffix tables in grammar/index.html.
+          suffixes = [
+              "아", "으", "우", "안", "들", "무", "헤", "시", "의",
+              "이", "은", "오", "에", "유", "요",
+              "다", "나", "라", "게", "고", "누", "메", "소",
+              "자", "제", "로", "키", "피", "미", "노",
+              "불", "더", "최", "등", "마",
+          ]
+
+          warnings = 0
+          for number, raw in enumerate(Path("dict.txt").read_text(encoding="utf-8").splitlines(), 1):
+              line = raw.strip()
+              if not line:
+                  continue
+              parts = line.split(maxsplit=1)
+              if not parts:
+                  continue
+              word = parts[0]
+              matches = [suffix for suffix in suffixes if word.endswith(suffix)]
+              for suffix in matches:
+                  print(
+                      f"::warning file=dict.txt,line={number},title=Word ends in an existing suffix::"
+                      f"'{word}' ends in the existing suffix '-{suffix}'. Check whether this is intentional."
+                  )
+                  warnings += 1
+
+          print(f"Suffix-ending check complete: {warnings} warning(s).")
+          PY
       - name: Generate dictionary HTML
         shell: bash
         run: |
