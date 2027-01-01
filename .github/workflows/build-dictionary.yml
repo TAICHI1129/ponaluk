@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Sync with latest main
         run: git pull --rebase origin main
       - name: Warn about words ending in existing suffixes
@@ -37,13 +37,18 @@ jobs:
 
           warnings = 0
           for number, raw in enumerate(Path("dict.txt").read_text(encoding="utf-8").splitlines(), 1):
-              line = raw.strip()
+              marked_intentional = raw.rstrip().endswith("^")
+              line = raw.rstrip()
+              if marked_intentional:
+                  line = line[:-1].rstrip()
               if not line:
                   continue
               parts = line.split(maxsplit=1)
               if not parts:
                   continue
               word = parts[0]
+              if marked_intentional:
+                  continue
               matches = [suffix for suffix in suffixes if word.endswith(suffix)]
               for suffix in matches:
                   print(
@@ -63,7 +68,11 @@ jobs:
 
           entries = []
           for number, raw in enumerate(Path("dict.txt").read_text(encoding="utf-8").splitlines(), 1):
-              line = raw.strip()
+              line = raw.rstrip()
+              if line.endswith("^"):
+                  line = line[:-1].rstrip()
+              else:
+                  line = line.strip()
               if not line:
                   continue
               parts = line.split(maxsplit=1)
