@@ -43,3 +43,9 @@
 공- Denoting-actions-performed-toward-the-public prefix
 가라 saying
 공가라 declaration
+아누 Conjunction: and; additive coordination
+오누 Conjunction: but; contrast
+우누 Conjunction: because; reason or cause
+에누 Conjunction: although; concession
+이누 Conjunction: or; alternative or choice
+가누 Conditional conjunction: if; introduces a conditional clause
