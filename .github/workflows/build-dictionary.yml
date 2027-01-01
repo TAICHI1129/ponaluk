@@ -63,6 +63,8 @@ jobs:
         shell: bash
         run: |
           python - <<'PY'
+          from pathlib import Path
+
           # Emotional Orientation markers are independent words, not affixes.
           orientation_markers = {
               "뎌믐": "Emotional-orientation marker: retrospective (past-directed)",
