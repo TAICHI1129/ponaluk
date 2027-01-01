@@ -43,12 +43,12 @@
 공- Denoting-actions-performed-toward-the-public prefix
 가라 saying
 공가라 declaration
-아누 Conjunction: and; additive coordination
-오누 Conjunction: but; contrast
-우누 Conjunction: because; reason or cause
-에누 Conjunction: although; concession
-이누 Conjunction: or; alternative or choice
-가누 Conditional conjunction: if; introduces a conditional clause
+아눅 Conjunction: and; additive coordination
+오눅 Conjunction: but; contrast
+우눅 Conjunction: because; reason or cause
+에눅 Conjunction: although; concession
+이눅 Conjunction: or; alternative or choice
+가눅 Conditional conjunction: if; introduces a conditional clause
 바랃 nation / country
 다라 state / country
 델라 earth
@@ -73,8 +73,8 @@
 인음 ethnic group ^
 익림 region
 동룩 speaker
-우소 use
-동우소 user
+우솜 use
+동우솜 user
 히왈 dialogue
 곤밧 conversation
 부사라 compass / magnetic needle / wisdom / guide
