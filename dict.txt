@@ -32,3 +32,9 @@
 간- Between-or-among prefix
 간렏 internet
 렏- Hortative-forming prefix
+뎌믐 Emotional-orientation marker: retrospective (past-directed)
+뎌넝 Emotional-orientation marker: present-oriented
+뎌뭇 Emotional-orientation marker: prospective (future-directed)
+뎌륵 Emotional-orientation marker: neutral (clears inherited orientation)
+겅 Emotional-orientation scope opener
+멋 Emotional-orientation scope closer
