@@ -40,3 +40,6 @@
 멋 Emotional-orientation scope closer
 지하 direction
 에먿 emotion
+공- Denoting-actions-performed-toward-the-public prefix
+가라 saying
+공가라 declaration
