@@ -38,3 +38,5 @@
 뎌륵 Emotional-orientation marker: neutral (clears inherited orientation)
 겅 Emotional-orientation scope opener
 멋 Emotional-orientation scope closer
+지하 direction
+에먿 emotion
