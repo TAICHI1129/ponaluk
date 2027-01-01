@@ -8,9 +8,9 @@
 산나 year
 신- New-thing-forming prefix
 감 coming
-본아감안 Welcome
+본아감안 Welcome ^
 얌 day
-본아얌안 Hello 
+본아얌안 Hello ^
 즈바라 bad thing / person (derogatory)
 가빚 waste / refuse / garbage
 부- Negation prefix
@@ -23,7 +23,7 @@
 인- Ethnicity-or-race prefix
 동갈규 calculator
 동곰뷷 computer
-본아신산나안 Happy new year
+본아신산나안 Happy new year ^
 주- Primary-or-foremost-thing-denoting prefix
 베지 page
 주베지 main page / top page
